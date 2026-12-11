@@ -305,7 +305,9 @@ class StringTest extends TestCase
         // The filtered-out characters come first, so the kept ones do not start at key 0.
         $generator = Random::useLower('ABCabc')
             ->useUpper('abcABC')
-            ->useNumbers('x0123456789')
+            // '10' is out of range on every PHP version; a letter is not dropped on PHP 7,
+            // where 'x' >= 0 compares as 0 >= 0.
+            ->useNumbers(['10', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9'])
             ->useSymbols(['first' => '!', 'second' => '@']);
 
         for ($i = 0; $i < 100; $i++) {
