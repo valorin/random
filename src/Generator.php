@@ -293,7 +293,7 @@ class Generator
 
         $characters = array_filter($characters, 'ctype_lower');
 
-        $this->lowerCharacters = $characters;
+        $this->lowerCharacters = array_values($characters);
 
         return $this;
     }
@@ -312,7 +312,7 @@ class Generator
 
         $characters = array_filter($characters, 'ctype_upper');
 
-        $this->upperCharacters = $characters;
+        $this->upperCharacters = array_values($characters);
 
         return $this;
     }
@@ -333,7 +333,7 @@ class Generator
             return $character >= 0 && $character <= 9;
         });
 
-        $this->numberCharacters = $characters;
+        $this->numberCharacters = array_values($characters);
 
         return $this;
     }
@@ -347,7 +347,7 @@ class Generator
     public function useSymbols($characters): self
     {
         $this->symbolCharacters = is_array($characters)
-            ? $characters
+            ? array_values($characters)
             : str_split($characters);
 
         return $this;

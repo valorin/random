@@ -300,6 +300,35 @@ class StringTest extends TestCase
         }
     }
 
+    public function testUnexpectedInputAllRequired()
+    {
+        // The filtered-out characters come first, so the kept ones do not start at key 0.
+        $generator = Random::useLower('ABCabc')
+            ->useUpper('abcABC')
+            // '10' is out of range on every PHP version; a letter is not dropped on PHP 7,
+            // where 'x' >= 0 compares as 0 >= 0.
+            ->useNumbers(['10', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9'])
+            ->useSymbols(['first' => '!', 'second' => '@']);
+
+        for ($i = 0; $i < 100; $i++) {
+            $string = $generator->string(
+                $length = 8,
+                $lower = true,
+                $upper = true,
+                $numbers = true,
+                $symbols = true,
+                $requireAll = true
+            );
+
+            $this->assertSame(8, strlen($string));
+            $this->assertRegExpCustom('/[a-c]/', $string);
+            $this->assertRegExpCustom('/[A-C]/', $string);
+            $this->assertRegExpCustom('/[0-9]/', $string);
+            $this->assertRegExpCustom('/[!@]/', $string);
+            $this->assertRegExpCustom('/^[a-cA-C0-9!@]+$/', $string);
+        }
+    }
+
     public function testUnexpectedUpperInput()
     {
         $generator = Random::useUpper(range('A', 'f'));
